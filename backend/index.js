@@ -3,7 +3,7 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const cors =  require ('cors');
-const { createTodo, allTodos, deleteTodo } = require("./controllers/todoController");
+const { createTodo, allTodos, deleteTodo, updateTodo } = require("./controllers/todoController");
 
 
 app.use(express.json())
@@ -20,6 +20,7 @@ mongoose
   app.post ('/create/todo',createTodo)
   app.get('/alltodos', allTodos)
   app.delete ('/delete/:id',deleteTodo)
+  app.post ('/update/:id',updateTodo)
 
 app.listen(5000, () => {
   console.log("Server Is Ready");

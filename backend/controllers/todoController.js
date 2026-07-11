@@ -38,4 +38,13 @@ const deleteTodo = async (req, res) => {
     message: "Todo Deleted",
   });
 };
-module.exports = { createTodo, allTodos, deleteTodo };
+
+const updateTodo = async (req,res) => {
+  let {id} =req.params
+  let data = await Todo.findByIdAndUpdate({_id:id},req.body)
+  res.send({
+    success : true,
+    message  :  "Todo Updated"
+  })
+}
+module.exports = { createTodo, allTodos, deleteTodo,updateTodo };

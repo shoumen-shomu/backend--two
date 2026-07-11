@@ -7,6 +7,8 @@ function App() {
   let [priority, setPriority] = useState("");
   let [info, setInfo] = useState({});
   let [data, setData] = useState([]);
+  let [isUpdate, setIsUpdate] = useState(false);
+  let [id,setId] = useState("")
 
   let handleClick = async () => {
     let data = await axios.post("http://localhost:5000/create/todo", {
@@ -29,9 +31,26 @@ function App() {
   let handleDelete = async (id) => {
     let deletedata = await axios.delete(`http://localhost:5000/delete/${id}`);
     let allData = await axios.get("http://localhost:5000/alltodos");
-      setData(allData.data.data);
+    setData(allData.data.data);
   };
 
+  let handleEdit = (item) => {
+    setTask(item.task);
+    setPriority(item.priority);
+    setIsUpdate(true);
+    setId(item._id)
+  };
+
+  let handleUpdate = async () => {
+    let data = await axios.post(`http://localhost:5000/update/${id}`,{
+       task: task,
+      priority: priority,
+    });
+    console.log(data);
+     let allData = await axios.get("http://localhost:5000/alltodos");
+    setData(allData.data.data);
+    
+  };
   return (
     <>
       <h1>todo</h1>
@@ -40,13 +59,21 @@ function App() {
       ) : (
         <p style={{ background: "red" }}>{info.message}</p>
       )}
-      <input onChange={(e) => setTask(e.target.value)} type="text" />
-      <select onChange={(e) => setPriority(e.target.value)}>
+      <input
+        onChange={(e) => setTask(e.target.value)}
+        type="text"
+        value={task}
+      />
+      <select onChange={(e) => setPriority(e.target.value)} value={priority}>
         <option value="low">low</option>
         <option value="medium">medium</option>
         <option value="high">high</option>
       </select>
-      <button onClick={handleClick}>Submit</button>
+      {isUpdate ? (
+        <button onClick={handleUpdate}>Update</button>
+      ) : (
+        <button onClick={handleClick}>Submit</button>
+      )}
 
       <ul>
         {data.map((item) => (
@@ -55,6 +82,7 @@ function App() {
               {item.task} ====== {item.priority} ===== {item.status}
             </li>
             <button onClick={() => handleDelete(item._id)}>Delete</button>
+            <button onClick={() => handleEdit(item)}>Edit</button>
           </>
         ))}
       </ul>
