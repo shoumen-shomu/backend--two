@@ -9,6 +9,7 @@ const multer = require ('multer')
 
 app.use(express.json())
 app.use (cors())
+app.use('/uploads', express.static('uploads'));
 
 
 
@@ -19,6 +20,8 @@ const storage = multer.diskStorage({
   filename: function (req, file, cb) {
    const uniqueName = ('img' + '-' +  Date.now());
    cb(null,uniqueName + file.originalname)
+   
+   
     
     // const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
     // cb(null, file.fieldname + '-' + uniqueSuffix);

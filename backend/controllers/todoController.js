@@ -3,6 +3,7 @@ const Todo = require("../models/todoModel.js");
 const createTodo = (req, res) => {
   const { task, priority, status } = req.body;
 
+
   if (!task || !priority) {
     return res.send({
       success: false,
@@ -13,6 +14,8 @@ const createTodo = (req, res) => {
   const todo = new Todo({
     task: task,
     priority: priority,
+    path : req.file.path
+
   });
 
   todo.save();
@@ -39,12 +42,12 @@ const deleteTodo = async (req, res) => {
   });
 };
 
-const updateTodo = async (req,res) => {
-  let {id} =req.params
-  let data = await Todo.findByIdAndUpdate({_id:id},req.body)
+const updateTodo = async (req, res) => {
+  let { id } = req.params;
+  let data = await Todo.findByIdAndUpdate({ _id: id }, req.body);
   res.send({
-    success : true,
-    message  :  "Todo Updated"
-  })
-}
-module.exports = { createTodo, allTodos, deleteTodo,updateTodo };
+    success: true,
+    message: "Todo Updated",
+  });
+};
+module.exports = { createTodo, allTodos, deleteTodo, updateTodo };
