@@ -11,27 +11,45 @@ function App() {
   let [id,setId] = useState("")
 
   let handleClick = async () => {
-    let data = await axios.post("http://localhost:5000/create/todo", {
+    try{
+      let data = await axios.post("http://localhost:5000/create/todo", {
       task: task,
       priority: priority,
     });
     setInfo(data.data);
     let allData = await axios.get("http://localhost:5000/alltodos");
     setData(allData.data.data);
+    }
+    catch(error){
+      console.log("Error");
+      
+    }
   };
 
   useEffect(() => {
     async function todo() {
-      let allData = await axios.get("http://localhost:5000/alltodos");
+      try{
+        let allData = await axios.get("http://localhost:5000/alltodos");
       setData(allData.data.data);
+      }
+      catch(error) {
+        console.log("Error");
+        
+      }
     }
     todo();
   }, []);
 
   let handleDelete = async (id) => {
-    let deletedata = await axios.delete(`http://localhost:5000/delete/${id}`);
+    try{
+      let deletedata = await axios.delete(`http://localhost:5000/delete/${id}`);
     let allData = await axios.get("http://localhost:5000/alltodos");
     setData(allData.data.data);
+    }
+    catch(error){
+      console.log("Error");
+      
+    }
   };
 
   let handleEdit = (item) => {
@@ -42,13 +60,19 @@ function App() {
   };
 
   let handleUpdate = async () => {
-    let data = await axios.post(`http://localhost:5000/update/${id}`,{
+    try{
+      let data = await axios.post(`http://localhost:5000/update/${id}`,{
        task: task,
       priority: priority,
     });
     console.log(data);
      let allData = await axios.get("http://localhost:5000/alltodos");
     setData(allData.data.data);
+    }
+    catch(error) {
+console.log("Error");
+
+    }
     
   };
   return (

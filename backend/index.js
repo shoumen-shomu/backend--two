@@ -36,6 +36,9 @@ mongoose
   )
   .then(() => {
     console.log("Database Connected");
+  }).catch((error) =>{
+console.log("Error");
+
   });
 
 

@@ -1,11 +1,11 @@
 const Todo = require("../models/todoModel.js");
 
 const createTodo = (req, res) => {
-  const { task, priority, status } = req.body;
+  const { task, priority } = req.body;
 
 
   if (!task || !priority) {
-    return res.send({
+    return res.json({
       success: false,
       message: "Please fill the all required filds",
     });
@@ -14,12 +14,12 @@ const createTodo = (req, res) => {
   const todo = new Todo({
     task: task,
     priority: priority,
-    path : req.file.path
+    
 
   });
 
   todo.save();
-  res.send({
+  res.json({
     success: true,
     message: "Todo Created",
   });
@@ -36,7 +36,7 @@ const allTodos = async (req, res) => {
 const deleteTodo = async (req, res) => {
   let { id } = req.params;
   await Todo.findByIdAndDelete(id);
-  res.send({
+  res.json({
     success: true,
     message: "Todo Deleted",
   });
@@ -45,7 +45,7 @@ const deleteTodo = async (req, res) => {
 const updateTodo = async (req, res) => {
   let { id } = req.params;
   let data = await Todo.findByIdAndUpdate({ _id: id }, req.body);
-  res.send({
+  res.json({
     success: true,
     message: "Todo Updated",
   });
