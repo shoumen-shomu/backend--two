@@ -14,6 +14,7 @@ const createTodo = (req, res) => {
   const todo = new Todo({
     task: task,
     priority: priority,
+    path : req.file.path
     
 
   });

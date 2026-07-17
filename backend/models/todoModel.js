@@ -16,6 +16,9 @@ const todoSchema = new Schema({
     enum: ["pending", "active", "block"],
     default: "pending",
   },
+  path :{
+    type : String
+  }
 });
 
 module.exports = mongoose.model ("Todo",todoSchema )
