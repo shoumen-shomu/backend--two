@@ -75,28 +75,48 @@ console.log("Error");
     }
     
   };
+
+let handleSubmit =async (e) =>{
+  e.preventDefault()
+const formData = new FormData(e.currentTarget);
+const task = formData.get("task")
+const priority = formData.get("priority")
+const image = formData.get("image")
+
+
+let data = await axios.post("http://localhost:5000/create/todo", formData);
+    setInfo(data.data);
+    let allData = await axios.get("http://localhost:5000/alltodos");
+    setData(allData.data.data);
+
+
+  
+}
+
   return (
-    <>
+    <form onSubmit={handleSubmit}>
       <h1>todo</h1>
       {info.success ? (
         <p>{info.message}</p>
       ) : (
         <p style={{ background: "red" }}>{info.message}</p>
       )}
-      <input
+      <input name="task"
         onChange={(e) => setTask(e.target.value)}
         type="text"
         value={task}
       />
-      <select onChange={(e) => setPriority(e.target.value)} value={priority}>
+      <select name="priority" onChange={(e) => setPriority(e.target.value)} value={priority}>
         <option value="low">low</option>
         <option value="medium">medium</option>
         <option value="high">high</option>
       </select>
+      <input name="image" type="file" />
       {isUpdate ? (
         <button onClick={handleUpdate}>Update</button>
       ) : (
-        <button onClick={handleClick}>Submit</button>
+        //<button onClick={handleClick}>Submit</button>
+        <button type="submit">Submit</button>
       )}
 
       <ul>
@@ -105,12 +125,12 @@ console.log("Error");
             <li>
               {item.task} ====== {item.priority} ===== {item.status}
             </li>
-            <button onClick={() => handleDelete(item._id)}>Delete</button>
+            <button type="button" onClick={() => handleDelete(item._id)}>Delete</button>
             <button onClick={() => handleEdit(item)}>Edit</button>
           </>
         ))}
       </ul>
-    </>
+    </form>
   );
 }
 
