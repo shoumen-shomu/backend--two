@@ -12,11 +12,11 @@ function App() {
 
   let handleClick = async () => {
     try{
-      let data = await axios.post("http://localhost:5000/create/todo", {
+      let createData = await axios.post("http://localhost:5000/create/todo", {
       task: task,
       priority: priority,
     });
-    setInfo(data.data);
+    setInfo(createData.data);
     let allData = await axios.get("http://localhost:5000/alltodos");
     setData(allData.data.data);
     }
@@ -42,7 +42,7 @@ function App() {
 
   let handleDelete = async (id) => {
     try{
-      let deletedata = await axios.delete(`http://localhost:5000/delete/${id}`);
+      let deleteData = await axios.delete(`http://localhost:5000/delete/${id}`);
     let allData = await axios.get("http://localhost:5000/alltodos");
     setData(allData.data.data);
     }
@@ -61,11 +61,11 @@ function App() {
 
   let handleUpdate = async () => {
     try{
-      let data = await axios.post(`http://localhost:5000/update/${id}`,{
+      let updatedData = await axios.post(`http://localhost:5000/update/${id}`,{
        task: task,
       priority: priority,
     });
-    console.log(data);
+    console.log(updatedData);
      let allData = await axios.get("http://localhost:5000/alltodos");
     setData(allData.data.data);
     }
@@ -124,6 +124,7 @@ let data = await axios.post("http://localhost:5000/create/todo", formData);
           <>
             <li>
               {item.task} ====== {item.priority} ===== {item.status}
+              <img width={"100"} src={`http://localhost:5000/${item.path}`} alt="" />
             </li>
             <button type="button" onClick={() => handleDelete(item._id)}>Delete</button>
             <button onClick={() => handleEdit(item)}>Edit</button>
